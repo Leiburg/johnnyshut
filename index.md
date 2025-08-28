@@ -9,7 +9,7 @@ title: Главная
         <div class="hero-content">
             <h1>Карло Иван</h1>
             <h2>Developer, DevOps-engineer, System Analyst, Software Architect, Solution Architect</h2>
-            <p class="hero-description">Эксперт в области информационных технологий, разработки, автоматизации и цифровой трансформации бизнеса на платформе 1С</p>
+            <p class="hero-description">Эксперт в области информационных технологий, разработки, автоматизации и цифровой трансформации бизнеса на платформе 1С + Something</p>
         </div>
     </div>
 </div>
