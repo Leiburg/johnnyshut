@@ -1,13 +1,43 @@
-title: Карло Иван - Автоматизация на 1С
-description: Эксперт с опытом в автоматизации бизнес-процессов на платформе 1С
+# Site settings
+title: Карло Иван - Full Stack Developer
+description: Full Stack Developer, DevOps Engineer, System Analyst. Эксперт в области разработки, автоматизации и цифровой трансформации бизнеса.
 baseurl: ""
-url: ""
+url: "https://johnnyshut.github.io"
+
+# Author settings
+author:
+  name: Карло Иван
+  email: i.karlo@outlook.com
+  github: johnnyshut
+  telegram: ivcarlo
 
 # Build settings
 markdown: kramdown
+highlighter: rouge
+
+# Plugins
 plugins:
   - jekyll-seo-tag
   - jekyll-feed
+
+# Collections
+collections:
+  projects:
+    output: true
+    permalink: /:collection/:name/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
 
 # Exclude from processing
 exclude:
@@ -17,3 +47,5 @@ exclude:
   - vendor
   - .git
   - .gitignore
+  - README.md
+  - LICENSE
