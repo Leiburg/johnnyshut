@@ -1,6 +1,6 @@
 <section id="contacts" class="section">
-    <h2 class="section-title">Контакты</h2>
-    <div class="contacts">
+    <h2 class="section-title animate-on-scroll">Контакты</h2>
+    <div class="contacts animate-slide-right">
         <p class="text-center text-muted mb-0">
             Готов к новым проектам и интересным задачам. Давайте обсудим, как я могу помочь вашему бизнесу!
         </p>
@@ -35,6 +35,14 @@
                 </svg>
                 +7 (926) 156-89-03
             </a>
+            <button class="contact-btn contact-btn-resume" onclick="generateResumePDF()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                </svg>
+                Скачать резюме
+            </button>
         </div>
+        
+        {% include contact-form.html %}
     </div>
 </section>
