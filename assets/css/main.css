@@ -158,29 +158,6 @@ body {
     box-shadow: 0 8px 25px rgba(26, 26, 26, 0.3) !important;
 }
 
-/* Phone number - make more readable in dark theme */
-[data-theme="dark"] .contact-btn-phone {
-    background: linear-gradient(135deg, #ffffff 0%, #3b82f6 100%) !important;
-    color: #1a1a1a !important;
-    border: 1px solid #ffffff !important;
-}
-
-[data-theme="dark"] .contact-btn-phone:hover {
-    background: linear-gradient(135deg, #f0f0f0 0%, #2563eb 100%) !important;
-    color: #000000 !important;
-}
-
-/* Phone number in contacts section - ensure readability */
-[data-theme="dark"] .contacts .contact-btn-phone {
-    background: linear-gradient(135deg, #ffffff 0%, #3b82f6 100%) !important;
-    color: #1a1a1a !important;
-    border: 1px solid #ffffff !important;
-}
-
-[data-theme="dark"] .contacts .contact-btn-phone:hover {
-    background: linear-gradient(135deg, #f0f0f0 0%, #2563eb 100%) !important;
-    color: #000000 !important;
-}
 
 /* Contact form - dark theme text readability */
 [data-theme="dark"] .form-group input,
@@ -1482,24 +1459,24 @@ body {
 }
 
 .contact-btn-email {
-    background: var(--color-accent);
+    background: #007bff;
     color: white;
-    border-color: var(--color-accent);
+    border-color: #007bff;
 }
 
 .contact-btn-email:hover {
-    background: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
+    background: #0056b3;
+    border-color: #0056b3;
 }
 
 .contact-btn-phone {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
     color: white;
     border: none;
 }
 
 .contact-btn-phone:hover {
-    background: linear-gradient(135deg, #000 0%, var(--color-accent-hover) 100%);
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
 }
 
 .contact-btn-resume {
