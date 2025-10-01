@@ -20,24 +20,24 @@ jobs:
             const { name, email, subject, message } = context.payload.client_payload;
             
             const issueBody = `## Сообщение с сайта
-
+            
             **Имя:** ${name}
             **Email:** ${email}
             **Тема:** ${subject || 'Не указана'}
-
+            
             **Сообщение:**
             ${message}
-
+            
             ---
             *Сообщение отправлено через форму обратной связи на сайте*`;
-
+            
             const issue = await github.rest.issues.create({
               owner: context.repo.owner,
-              repo: context.repo.repo,
+              repo: context.repo.name,
               title: `[Форма] ${subject || 'Сообщение с сайта'}`,
               body: issueBody,
               labels: ['contact-form', 'website']
             });
-
+            
             console.log('Issue created:', issue.data.html_url);
             return issue.data;
