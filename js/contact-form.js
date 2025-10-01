@@ -1,48 +1,35 @@
 // Contact Form Handler
-// Creates GitHub Issues via repository_dispatch
+// Uses Formspree to handle form submissions
 
 async function createGitHubIssue(name, email, subject, message) {
-    // GitHub repository information
-    const repoOwner = 'johnnyshut';
-    const repoName = 'johnnyshut.github.io';
+    // Formspree form ID
+    const FORMSPREE_FORM_ID = 'myznwqlw';
     
     try {
-        // Trigger GitHub Action using repository_dispatch
-        const response = await fetch(`https://api.github.com/repos/${repoOwner}/${repoName}/dispatches`, {
+        const response = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Accept': 'application/vnd.github.v3+json'
+                'Accept': 'application/json'
             },
             body: JSON.stringify({
-                event_type: 'contact-form',
-                client_payload: {
-                    name: name,
-                    email: email,
-                    subject: subject,
-                    message: message
-                }
+                name: name,
+                email: email,
+                subject: subject || 'Сообщение с сайта',
+                message: message
             })
         });
         
         if (!response.ok) {
-            const errorData = await response.json();
-            if (response.status === 401) {
-                throw new Error('Требуется аутентификация. Проверьте настройки репозитория.');
-            } else if (response.status === 403) {
-                throw new Error('Доступ запрещен. Проверьте права доступа.');
-            } else if (response.status === 404) {
-                throw new Error('Репозиторий не найден или Actions отключены.');
-            } else {
-                throw new Error(`GitHub API ошибка: ${response.status} - ${errorData.message || 'Неизвестная ошибка'}`);
-            }
+            throw new Error(`Ошибка отправки: ${response.status}`);
         }
         
-        console.log('GitHub Action triggered successfully');
+        const data = await response.json();
+        console.log('Form submitted successfully via Formspree', data);
         return { success: true };
         
     } catch (error) {
-        console.error('Failed to trigger GitHub Action:', error);
+        console.error('Failed to submit form:', error);
         throw error;
     }
 }
